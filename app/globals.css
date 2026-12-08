@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white text-ink/90 font-sans antialiased; }
+  h1, h2, h3 { @apply font-display text-ink tracking-tight; }
+  :focus-visible { outline: 2px solid theme('colors.brand.500'); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+}
+@layer components {
+  .btn { @apply inline-flex items-center justify-center rounded-full px-6 py-3 font-semibold transition-colors; }
+  .btn-primary { @apply btn bg-brand-700 text-white hover:bg-brand-800; }
+  .btn-leaf { @apply btn bg-leaf-600 text-white hover:bg-leaf-700; }
+  .btn-ghost { @apply btn border-2 border-brand-700 text-brand-800 hover:bg-brand-50; }
+  .container-x { @apply mx-auto w-full max-w-6xl px-5; }
+  .section { @apply py-16 md:py-24; }
+  .field { @apply w-full rounded-xl border border-brand-200 bg-white px-4 py-3 text-ink placeholder:text-ink/40 focus:border-brand-500; }
+}
