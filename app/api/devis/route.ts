@@ -21,6 +21,7 @@ export async function POST(req: Request) {
   const nom = clean(b.nom, 120), telephone = clean(b.telephone, 30), email = clean(b.email, 160);
   const ville = clean(b.ville, 120), prestation = clean(b.prestation, 120);
   const surface = clean(b.surface, 10), frequence = clean(b.frequence, 80), message = clean(b.message, 3000);
+  const source = clean(b.source, 200);
 
   if (!nom || !telephone || !email || !ville || !prestation)
     return NextResponse.json({ error: 'Merci de remplir tous les champs obligatoires.' }, { status: 400 });
@@ -50,6 +51,7 @@ export async function POST(req: Request) {
           ${row('Adresse / Ville', esc(ville))}
           ${row('Surface', surface ? `${esc(surface)} m²` : '—')}
           ${row('Fréquence', esc(frequence))}
+          ${row('Page d’origine', esc(source))}
           ${row('Détails', esc(message).replace(/\n/g, '<br>'))}
         </table>
         <p style="color:#6b7280;font-size:12px">Envoyé depuis le formulaire de maison-cool.fr</p>

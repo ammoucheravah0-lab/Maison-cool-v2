@@ -1,11 +1,18 @@
 import type { MetadataRoute } from 'next';
 import { SITE } from '@/lib/site';
+import { SERVICES } from '@/lib/services';
+import { ZONES } from '@/lib/zones';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
+  const u = (path: string, priority: number, changeFrequency: 'weekly' | 'monthly' | 'yearly' = 'monthly') =>
+    ({ url: `${SITE.url}${path}`, lastModified: now, changeFrequency, priority });
   return [
-    { url: SITE.url, lastModified: now, changeFrequency: 'weekly', priority: 1 },
-    { url: `${SITE.url}/nettoyage-alfortville-paris-idf`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${SITE.url}/mentions-legales`, lastModified: now, changeFrequency: 'yearly', priority: 0.2 },
+    u('', 1, 'weekly'),
+    u('/services', 0.9),
+    ...SERVICES.map((s) => u(`/services/${s.slug}`, 0.9)),
+    u('/nettoyage-paris-ile-de-france', 0.8),
+    ...ZONES.map((z) => u(`/zones/${z.slug}`, 0.7)),
+    u('/devis', 0.8),
   ];
 }
